@@ -54,5 +54,62 @@ public class PetriDish {
         }
         return alive;
      }
+     public Microbe strongest(){
+        Microbe best = null;
+        for (int i = 0; i< count; i++){
+            Microbe m = slots[i];
+            if (m.isAlive() && (best == null || m.getEnergy() > best.getEnergy())){
+                best = m;
+            }
+         }
+        return best;
+     }
 
+     public double averageEnergy(){
+        int sum=0;
+        int alive = 0;
+        for (int i = 0; i< count; i++){
+            if (slots[i].isAlive()){
+                sum += slots[i].getEnergy();
+                alive++;
+            }
+        }
+        if (alive == 0){
+            return 0.0;
+        }
+        return (double)sum /alive;
+     }
+
+     public int removeDead(){
+        int write = 0;
+        for (int i = 0; i< count; i++){
+            if (slots [i].isAlive()){
+                slots[write] = slots[i];
+                write++;
+
+            }
+        }
+        int removed = count- write;
+        for(int i = write; i< count; i++){
+            slots[i] = null;
+        }
+        count = write;
+        return removed;
+     }
+
+     public int tick(){
+        tickNumber++;
+        int before = count;
+        for(int i=0; i < before; i++){
+            slots[i].live();
+        }
+        int added=0;
+        for (int i=0; i< before; i++){
+            Microbe daughter = slots[i].divide();
+            if (daughter !=null && add(daughter)){
+                added++;
+            }
+        }
+        return added;
+     }
 }

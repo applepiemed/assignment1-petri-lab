@@ -1,17 +1,15 @@
 public class Main {
     public static void main(String[] args) {
-        PetriDish small = new PetriDish("A", 2);
-        System.out.println(small.getLabel() + " " + small.getCapacity()); // A 2
-        System.out.println(small.add(new Microbe("X", "E.coli")));        // true
-        System.out.println(small.add(null));                               // false
-        System.out.println(small.add(new Microbe("Y", "E.coli")));        // true
-        System.out.println(small.add(new Microbe("Z", "E.coli")));        // false
-        System.out.println(small.getCount());
-        System.out.println(small.get(1));                // Y E.coli gen 1 | energy 50 | ...
-        System.out.println(small.get(5));                // null
-        System.out.println(small.get(-1));               // null
-        small.feedAll(10);
-        System.out.println(small.get(0).getEnergy());    // 60
-        System.out.println(small.countAlive());          // 2// 2          // false
+        PetriDish d = new PetriDish("Test", 4);
+        d.add(new Microbe("Big", "E.coli", 90, 1.0));
+        d.add(new Microbe("Weak", "E.coli", 2, 2.0));
+        System.out.println(d.tick());          // 1   (Big поделился)
+        System.out.println(d.getCount());      // 3
+        System.out.println(d.countAlive());    // 2   (Weak умер)
+        System.out.println(d.removeDead());    // 1
+        System.out.println(d.getCount());      // 2
+        System.out.println(d.get(0));          // Big ... energy 43 ...
+        System.out.println(d.get(1));          // Big-g2 ... gen 2 | energy 43 ...
+        System.out.println(d.get(2));          // null
     }
 }
