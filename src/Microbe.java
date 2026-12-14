@@ -42,7 +42,7 @@ public class Microbe {
     public int getEnergy()   { return energy; }
     public double getSize() { return size; }
     public int getGeneration() { return generation;}
-    public boolean IsAlive() { return alive; }
+    public boolean isAlive() { return alive; }
 
     public boolean setName(String name){
         if (name == null || name.isBlank()) {
