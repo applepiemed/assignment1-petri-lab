@@ -1,12 +1,19 @@
 public class Main {
     public static void main(String[] args) {
-        Microbe a = new Microbe("Bob", "E.coli", 70, 2.0);
-        Microbe b = new Microbe("", "E.coli", 500, -3);
-        Microbe c = new Microbe(null, null);
-        System.out.println(a);
-        System.out.println(b);
-        System.out.println(c);
-        System.out.println(a.setSize(Double.NaN));  // false
-        System.out.println(a.setSize(10.0));         // true
+        Microbe bob = new Microbe("Bob", "E.coli", 90, 1.5);
+        System.out.println(bob.metabolism());        // 5
+        System.out.println(bob.eat(2_000_000_000));  // true
+        System.out.println(bob.getEnergy());         // 100
+        System.out.println(bob.eat(-5));             // false
+
+        Microbe kid = bob.divide();
+        System.out.println(bob);
+        System.out.println(kid);
+        System.out.println(kid.divide());            // null
+
+        Microbe weak = new Microbe("Weak", "E.coli", 4, 2.0);
+        weak.live();
+        System.out.println(weak);
+        System.out.println(weak.eat(10));            // false
     }
 }
