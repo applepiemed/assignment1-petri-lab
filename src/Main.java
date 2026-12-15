@@ -1,15 +1,28 @@
 public class Main {
     public static void main(String[] args) {
-        PetriDish d = new PetriDish("Test", 4);
-        d.add(new Microbe("Big", "E.coli", 90, 1.0));
-        d.add(new Microbe("Weak", "E.coli", 2, 2.0));
-        System.out.println(d.tick());          // 1   (Big поделился)
-        System.out.println(d.getCount());      // 3
-        System.out.println(d.countAlive());    // 2   (Weak умер)
-        System.out.println(d.removeDead());    // 1
-        System.out.println(d.getCount());      // 2
-        System.out.println(d.get(0));          // Big ... energy 43 ...
-        System.out.println(d.get(1));          // Big-g2 ... gen 2 | energy 43 ...
-        System.out.println(d.get(2));          // null
+        Microbe invalid = new Microbe ("","E.coli", 500, -3);
+        System.out.println("Invalid input: " + invalid);
+
+        PetriDish dish = new PetriDish( "Dish A", 12);
+        dish.add(new Microbe("Medina", "E.coli",71, 1.0));
+        dish.add(new Microbe("Meruert", "Bacillus",62, 1.3));
+        dish.add(new Microbe("Nargiz", "E.coli",88, 0.8));
+        dish.add(new Microbe("Shuga", "Bacillus",77, 1.1));
+        dish.add(new Microbe("Medinabig", "E.coli",92, 3.8));
+        dish.printReport();
+
+        for(int m = 1; m <=8; m++ ){
+            if(m<=3){
+                dish.feedAll(10);
+            }
+            int born= dish.tick();
+            System.out.println("Daughter born: "+ born);
+            dish.printReport();
+            dish.removeDead();
+        }
+        System.out.println();
+        System.out.println(dish);
+        System.out.println("Strongest: "+ dish.strongest());
+        System.out.printf("Average energy: %.1f%n", dish.averageEnergy());
     }
 }

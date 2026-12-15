@@ -112,4 +112,17 @@ public class PetriDish {
         }
         return added;
      }
+
+     public String toString(){
+        return label + ":" + count + "/"+ getCapacity() + " microbes, " + countAlive() + " alive, avg energy"+ String.format("%.1f", averageEnergy());
+     }
+
+     public void printReport(){
+        System.out.println("-----"+label+"| tick" + tickNumber + "| " + countAlive() + " alive/ "+count + " in dish (capacity " + getCapacity() + ") ---");
+        for (int i=0; i<count; i++){
+            System.out.println(slots[i]);
+        }
+    }
+
+
 }
