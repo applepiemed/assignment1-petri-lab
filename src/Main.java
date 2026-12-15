@@ -4,7 +4,7 @@ public class Main {
         System.out.println("Invalid input: " + invalid);
 
         PetriDish dish = new PetriDish( "Dish A", 12);
-        dish.add(new Microbe("Medina", "E.coli",71, 1.0));
+        dish.add(new Microbe("Medina", "E.coli", 71, 1.0));
         dish.add(new Microbe("Meruert", "Bacillus",62, 1.3));
         dish.add(new Microbe("Nargiz", "E.coli",88, 0.8));
         dish.add(new Microbe("Shuga", "Bacillus",77, 1.1));
